@@ -1,6 +1,6 @@
 # numbers
 
-TypeScript utility library for generating regex patterns that validate number strings in different locale formats (NL, EN, FR). Handles thousands separators, decimal separators, negative numbers, and empty string allowance.
+TypeScript utility library for number handling.
 
 ## Installation
 
@@ -8,7 +8,7 @@ TypeScript utility library for generating regex patterns that validate number st
 npm install @flo-legal-it/numbers
 ```
 
-## Usage
+## Regex utilities
 
 ```typescript
 import { getNumberRegExp } from 'numbers';
@@ -32,6 +32,24 @@ const strictRegex = getNumberRegExp('en', false, false);
 strictRegex.test(''); // false
 ```
 
+## Formula utilities
+
+```typescript
+import { validateFormula, getUsedVars, evalFormula } from '@flo-legal-it/numbers';
+
+// Validate a formula against allowed variables
+const errors = validateFormula('a + b * 2', ['a', 'b']);
+// [] (no errors)
+
+// Get variables used in a formula
+const vars = getUsedVars('a + b * 2');
+// ['a', 'b']
+
+// Evaluate a formula with a variable scope
+const result = evalFormula('a + b * 2', { a: 1, b: 3 });
+// 7
+```
+
 ## API
 
 ### `getNumberRegExp(language, includeNegativeNumbers?, allowEmpty?)`
@@ -44,7 +62,35 @@ Returns a `RegExp` that validates number strings for the given locale.
 | `includeNegativeNumbers` | `boolean` | `false` | Allow negative numbers |
 | `allowEmpty` | `boolean` | `true` | Allow empty string |
 
+### `validateFormula(expr, allowedVars)`
+
+Returns an array of error messages. Empty array means the formula is valid.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `expr` | `string` | Math expression to validate |
+| `allowedVars` | `string[]` | Variable names allowed in the expression |
+
+### `getUsedVars(expr)`
+
+Returns an array of variable names found in the expression, or an empty array if parsing fails.
+
+### `evalFormula(expression, scope)`
+
+Evaluates a math expression with the given variable scope and returns the numeric result. Validate the formula first with `validateFormula`.
+
+## Module formats
+
+This package ships both CommonJS and ESM builds. The correct format is selected automatically based on your project's module system via the `exports` field in `package.json`.
+
 ---
 
 ## Notes for internal contributers
-This repo is published as a *public* npm package. When publishing a new version, use `npm publish --access public`
+This repo is published as a *public* npm package. When publishing a new version, use `npm publish --access public`.
+Don't forget to bump the version number!
+```
+  npm version patch   # 1.0.0 → 1.0.1                                                                                                                                                                                                                                                                                                           
+  npm version minor   # 1.0.0 → 1.1.0                                                                                                                                                                                                                                                                                                           
+  npm version major   # 1.0.0 → 2.0.0
+
+```
