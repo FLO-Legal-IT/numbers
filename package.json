@@ -1,0 +1,39 @@
+{
+  "name": "numbers",
+  "version": "1.0.0",
+  "description": "Contains utility functions for working with numbers",
+  "main": "lib/cjs/get-number-reg-exp.js",
+  "module": "lib/esm/get-number-reg-exp.js",
+  "types": "lib/cjs/get-number-reg-exp.d.ts",
+  "exports": {
+    ".": {
+      "import": "./lib/esm/get-number-reg-exp.js",
+      "require": "./lib/cjs/get-number-reg-exp.js",
+      "types": "./lib/cjs/get-number-reg-exp.d.ts"
+    }
+  },
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build": "rm -rf lib && tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json && echo '{\"type\":\"commonjs\"}' > lib/cjs/package.json && echo '{\"type\":\"module\"}' > lib/esm/package.json",
+    "test": "ts-node node_modules/.bin/tape 'src/**/*.spec.ts'",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "github.com:FLO-Legal-IT/numbers.git"
+  },
+  "keywords": [
+    "number",
+    "regex"
+  ],
+  "author": "FloLegal IT",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/tape": "^5.8.1",
+    "tape": "^5.9.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
