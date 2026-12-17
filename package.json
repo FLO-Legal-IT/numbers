@@ -1,6 +1,6 @@
 {
   "name": "@flolegal-it/numbers",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Contains utility functions for working with numbers",
   "repository": {
     "type": "git",
