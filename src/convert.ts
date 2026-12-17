@@ -1,4 +1,4 @@
-import { getNumberRegExp } from './reg-exp';
+import { getNumberRegExp } from './reg-exp.js';
 
 export type SupportedLanguage = 'nl' | 'en' | 'fr';
 

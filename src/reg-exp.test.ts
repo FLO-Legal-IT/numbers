@@ -1,5 +1,5 @@
 import test from 'tape';
-import { getNumberRegExp as getNumberRegExp } from './reg-exp';
+import { getNumberRegExp as getNumberRegExp } from './reg-exp.js';
 
 // ================================
 // ENGLISH TESTS

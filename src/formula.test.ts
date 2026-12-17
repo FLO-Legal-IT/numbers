@@ -1,5 +1,5 @@
 import test from 'tape';
-import { validateFormula, getUsedVars, evalFormula } from './formula';
+import { validateFormula, getUsedVars, evalFormula } from './formula.js';
 
 // =====================================================================
 // evalFormula

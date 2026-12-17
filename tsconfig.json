@@ -1,4 +1,9 @@
 {
+  // The relative imports in src/ end in `.js`, because Node needs the extension in the ESM build.
+  // This makes ts-node (npm test) find the matching `.ts` file.
+  "ts-node": {
+    "experimentalResolver": true
+  },
   "compilerOptions": {
     "target": "ES2020",
     "declaration": true,

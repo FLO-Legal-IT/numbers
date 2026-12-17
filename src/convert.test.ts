@@ -1,5 +1,5 @@
 import test from 'tape';
-import { convertNumberStrToNumber, convertNumberToLocaleString } from './convert';
+import { convertNumberStrToNumber, convertNumberToLocaleString } from './convert.js';
 
 // ================================
 // convertNumberStrToNumber - ENGLISH
