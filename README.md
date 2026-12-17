@@ -5,13 +5,13 @@ TypeScript utility library for number handling.
 ## Installation
 
 ```bash
-npm install @flo-legal-it/numbers
+npm install @flolegal-it/numbers
 ```
 
 ## Regex utilities
 
 ```typescript
-import { getNumberRegExp } from 'numbers';
+import { getNumberRegExp } from '@flolegal-it/numbers';
 
 // English format (1,000.25)
 const enRegex = getNumberRegExp('en');
@@ -35,7 +35,7 @@ strictRegex.test(''); // false
 ## Formula utilities
 
 ```typescript
-import { validateFormula, getUsedVars, evalFormula } from '@flo-legal-it/numbers';
+import { validateFormula, getUsedVars, evalFormula } from '@flolegal-it/numbers';
 
 // Validate a formula against allowed variables
 const errors = validateFormula('a + b * 2', ['a', 'b']);
