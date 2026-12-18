@@ -79,6 +79,22 @@ Returns an array of variable names found in the expression, or an empty array if
 
 Evaluates a math expression with the given variable scope and returns the numeric result. Validate the formula first with `validateFormula`.
 
+### `convertNumberToLocaleString(number, language, decimalPlaces?)`
+
+Formats a number for display. An integer gets no decimals.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `number` | `number` | — | The number to format |
+| `language` | `'nl' \| 'en' \| 'fr'` | — | Locale for number formatting |
+| `decimalPlaces` | `number` | `2` | Number of decimals. Between -1 and 1 this is a minimum: the number gets more decimals (up to 10) when needed to show three significant digits |
+
+```typescript
+convertNumberToLocaleString(1234.5678, 'nl'); // '1.234,57'
+convertNumberToLocaleString(0.5, 'nl');       // '0,50'
+convertNumberToLocaleString(0.00004, 'nl');   // '0,00004'
+```
+
 ## Module formats
 
 This package ships both CommonJS and ESM builds. The correct format is selected automatically based on your project's module system via the `exports` field in `package.json`.

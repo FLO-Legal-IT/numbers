@@ -135,3 +135,47 @@ test('convertNumberToLocaleString FR - decimals', (t) => {
 
   t.end();
 });
+
+// ================================
+// convertNumberToLocaleString - SMALL NUMBERS
+// ================================
+
+test('convertNumberToLocaleString - three significant digits below 1', (t) => {
+  t.equal(convertNumberToLocaleString(0.00004, 'nl'), '0,00004', 'does not round a small ratio to 0,00');
+  t.equal(convertNumberToLocaleString(2 / 43210, 'nl'), '0,0000463', 'keeps three significant digits');
+  t.equal(convertNumberToLocaleString(0.0347, 'nl'), '0,0347', 'keeps 0,0347');
+  t.equal(convertNumberToLocaleString(0.12345, 'nl'), '0,123', 'rounds to three significant digits');
+  t.equal(convertNumberToLocaleString(0.00004, 'en'), '0.00004', 'works for EN');
+  t.equal(convertNumberToLocaleString(0.00004, 'fr'), '0,00004', 'works for FR');
+  t.equal(convertNumberToLocaleString(-0.00004, 'nl'), '-0,00004', 'works for a negative number');
+
+  t.end();
+});
+
+test('convertNumberToLocaleString - decimalPlaces stays the minimum below 1', (t) => {
+  t.equal(convertNumberToLocaleString(0.1, 'nl'), '0,10', 'keeps two decimals');
+  t.equal(convertNumberToLocaleString(0.9999, 'nl'), '1,00', 'rounds up to 1 with two decimals');
+  t.equal(convertNumberToLocaleString(0.5, 'nl', 4), '0,5000', 'keeps custom decimal places');
+
+  t.end();
+});
+
+test('convertNumberToLocaleString - no extra decimals from 1 upwards', (t) => {
+  t.equal(convertNumberToLocaleString(1.23456, 'nl'), '1,23', 'formats 1,23');
+  t.equal(convertNumberToLocaleString(69.8234, 'nl'), '69,82', 'formats 69,82');
+  t.equal(convertNumberToLocaleString(1234567.891, 'nl'), '1.234.567,89', 'does not round a large number');
+
+  t.end();
+});
+
+test('convertNumberToLocaleString - does not show the rounding error of a calculation', (t) => {
+  t.equal(convertNumberToLocaleString(0.1 + 0.2 - 0.3, 'nl'), '0,00', 'shows 0,00 for 5.55e-17');
+
+  t.end();
+});
+
+test('convertNumberToLocaleString - the result can be converted back', (t) => {
+  t.equal(convertNumberStrToNumber(convertNumberToLocaleString(0.00004, 'nl'), 'nl'), 0.00004, 'converts a small ratio');
+
+  t.end();
+});
